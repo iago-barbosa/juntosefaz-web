@@ -3,6 +3,7 @@ import { getProduct } from "@/lib/api/product";
 import { notFound } from "next/navigation";
 import NextImage from "next/image";
 import { formatPrice } from "@/lib/format";
+import { AddToCartButton } from "@/components/AddToCartButton/AddToCartButton";
 
 type ProductPageProps = { params: Promise<{ id: string }> };
 
@@ -51,12 +52,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <p className="text-sm text-muted">
             {product.color ?? "Preto"} - {product.material}
           </p>
-          <button
-            type="button"
-            className=" hover:shadow-card-hover transition w-full rounded-lg bg-primary px-6 py-3 font-semibold text-white hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:w-auto md:self-start cursor-pointer"
-          >
-            Adicionar ao Carrinho
-          </button>
+          <AddToCartButton product={product} />
           <ul className="flex flex-col gap-1 rounded-lg p-4 text-sm text-muted bg-background border border-border">
             <li>Enviado em até 3 dias úteis</li>
             <li>Frete calculado pelo CEP no checkout</li>
