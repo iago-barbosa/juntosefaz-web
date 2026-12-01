@@ -14,8 +14,20 @@ export async function request<T>(
 
   if (!res.ok) {
     const data = await res.json().catch(() => null);
-    throw new Error(data?.error ?? "Erro ao comunicar com o servidor");
+    throw new ApiError(
+      data?.error ?? "Erro ao comunicar com o servidor",
+      res.status,
+    );
   }
 
   return res.json() as Promise<T>;
+}
+
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    public status: number,
+  ) {
+    super(message);
+  }
 }

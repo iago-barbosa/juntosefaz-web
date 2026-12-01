@@ -6,5 +6,5 @@ export function getProducts() {
 }
 
 export function getProduct(id: number) {
-  return request<CatalogProduct>(`/products/${id}`);
+  return request<CatalogProduct>(`/products/${id}`, { cache: "no-store" });
 }
