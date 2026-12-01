@@ -4,30 +4,17 @@ import { useCartContext } from "@/context/CartContext";
 import Link from "next/link";
 import Image from "next/image";
 import { formatPrice } from "@/lib/format";
+import { LoadingScreen } from "@/components/LoadingScreen/LoadingScreen";
+import { EmptyCart } from "@/components/EmptyCart/EmptyCart";
 
 export default function CartPage() {
   const { products, updateQuantity, removeItem, subtotalCents, loaded } =
     useCartContext();
 
-  if (!loaded) {
-    return (
-      <main className="mx-auto max-w-6xl p-4 text-muted">Carregando...</main>
-    );
-  }
+  if (!loaded) return <LoadingScreen />;
+
   if (products.length === 0) {
-    return (
-      <main className="mx-auto flex max-w-6xl flex-col items-center gap-3 p-8 text-center">
-        <h1 className="text-3xl font-bold text-primary">
-          Seu carrinho está vazio
-        </h1>
-        <Link
-          href="/"
-          className="rounded-lg bg-primary px-6 py-3 font-semibold text-white hover:bg-primary-hover"
-        >
-          Ver produtos
-        </Link>
-      </main>
-    );
+    return <EmptyCart />;
   }
 
   return (
