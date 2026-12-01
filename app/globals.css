@@ -23,6 +23,18 @@
   /*  Padrões de sombras do projeto*/
   --shadow-card: 0 1px 3px rgb(17 24 39 / 0.08);
   --shadow-card-hover: 0 8px 24px rgb(17 24 39 / 0.12);
+
+  /*  Loading */
+  --animate-loading-bar: loading-bar 1.2s ease-in-out infinite;
+
+  @keyframes loading-bar {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(400%);
+    }
+  }
 }
 
 @theme inline {
