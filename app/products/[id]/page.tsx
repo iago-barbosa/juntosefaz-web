@@ -1,7 +1,7 @@
 import { ApiError } from "@/lib/api/api";
 import { getProduct } from "@/lib/api/product";
 import { notFound } from "next/navigation";
-import NextImage from "next/image";
+import Image from "next/image";
 import { formatPrice } from "@/lib/format";
 import { AddToCartButton } from "@/components/AddToCartButton/AddToCartButton";
 
@@ -25,7 +25,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <div className="grid gap-8 md:grid-cols-2">
         <div className="relative aspect-square overflow-hidden rounded-xl bg-background border border-border">
           {product.image_url ? (
-            <NextImage
+            <Image
               src={product.image_url}
               alt={product.name}
               fill

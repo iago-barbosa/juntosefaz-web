@@ -1,6 +1,6 @@
 import type { CatalogProduct } from "@/types/products";
 import Link from "next/link";
-import NextImage from "next/image";
+import Image from "next/image";
 import { formatPrice } from "@/lib/format";
 
 type ProductCardProps = {
@@ -15,7 +15,7 @@ export function ProductCard({ product }: ProductCardProps) {
     >
       <div className="relative aspect-square bg-background">
         {product.image_url ? (
-          <NextImage
+          <Image
             src={product.image_url}
             alt={product.name}
             fill

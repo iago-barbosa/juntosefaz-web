@@ -17,6 +17,7 @@ type CartContextValue = {
   clear: () => void;
   totalItems: number;
   subtotalCents: number;
+  loaded: boolean;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -90,6 +91,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         clear: () => setProducts([]),
         totalItems,
         subtotalCents: subtotalItems,
+        loaded,
       }}
     >
       {children}
