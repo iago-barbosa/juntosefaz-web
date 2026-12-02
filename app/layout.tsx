@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header/Header";
+import { CartProvider } from "@/context/CartContext";
 
 const interSans = Inter({
   variable: "--font-inter",
@@ -11,15 +12,17 @@ const interSans = Inter({
 export const metadata: Metadata = {
   title: "Hatake Prints | Loja de impressão 3D",
   description:
-    "Colecináveis e utilidades impressos em 3D, feitos camada por camada",
+    "Colecionáveis e utilidades impressos em 3D, feitos camada por camada",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={`${interSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <Header />
-        {children}
+        <CartProvider>
+          <Header />
+          {children}
+        </CartProvider>
       </body>
     </html>
   );
