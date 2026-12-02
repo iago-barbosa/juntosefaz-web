@@ -23,3 +23,9 @@ export function simulatePayment(id: number) {
     method: "POST",
   });
 }
+
+export function getOrders() {
+  return request<OrderWithPayment[]>("/orders", {
+    cache: "no-store",
+  });
+}
