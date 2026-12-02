@@ -56,7 +56,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <ul className="flex flex-col gap-1 rounded-lg p-4 text-sm text-muted bg-background border border-border">
             <li>Enviado em até 3 dias úteis</li>
             <li>Frete calculado pelo CEP no checkout</li>
-            <li>Frete grátis acima de R$ 100 para região Sul e Sudeste</li>
+            <li>Frete grátis a partir de R$ 100 para região Sul e Sudeste</li>
           </ul>
         </div>
       </div>
