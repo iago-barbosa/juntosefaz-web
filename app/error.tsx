@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { startTransition, useState } from "react";
+import { useTransition } from "react";
 
 type ErrorPageProps = {
   error: Error & { digest?: string };
@@ -10,14 +10,12 @@ type ErrorPageProps = {
 
 export default function ErrorPage({ reset }: ErrorPageProps) {
   const router = useRouter();
-  const [isPending, setIsPending] = useState(false);
+  const [isPending, startTransition] = useTransition();
 
   function handleRetry() {
     startTransition(() => {
-      setIsPending(true);
       router.refresh();
       reset();
-      setIsPending(false);
     });
   }
 
