@@ -9,7 +9,13 @@ export const Header = () => {
           Hatake Prints
         </Link>
 
-        <nav aria-label="Principal">
+        <nav aria-label="Principal" className="flex items-center gap-4">
+          <Link
+            href="/orders"
+            className="text-sm font-medium text-white hover:text-border"
+          >
+            Meus Pedidos
+          </Link>
           <CartLink />
         </nav>
       </div>

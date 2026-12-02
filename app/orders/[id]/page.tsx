@@ -4,6 +4,7 @@ import { LoadingScreen } from "@/components/LoadingScreen/LoadingScreen";
 import { ApiError } from "@/lib/api/api";
 import { getOrder, simulatePayment } from "@/lib/api/order";
 import { formatPrice } from "@/lib/format";
+import { getViewStatus, statusInfo } from "@/lib/orderStatus";
 import type { OrderWithPayment } from "@/types/orders";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -11,32 +12,6 @@ import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useState } from "react";
 
 const POLLING_MS = 3000;
-
-const statusInfo = {
-  pending: {
-    label: "Aguardando pagamento",
-    className: "bg-warning-bg text-warning",
-  },
-  paid: { label: "Pago", className: "bg-success-bg text-success" },
-  expired: { label: "Pix expirado", className: "bg-danger-bg text-danger" },
-  failed: {
-    label: "Pagamento recusado",
-    className: "bg-danger-bg text-danger",
-  },
-} as const;
-
-type ViewStatus = keyof typeof statusInfo;
-
-function getViewStatus(order: OrderWithPayment): ViewStatus {
-  if (order.order_status === "paid") return "paid";
-  if (order.payment_status === "failed") return "failed";
-
-  const expired =
-    order.payment_status === "expired" ||
-    (order.pix_expires_at !== null &&
-      new Date(order.pix_expires_at) < new Date());
-  return expired ? "expired" : "pending";
-}
 
 export default function OrderPage() {
   const { id } = useParams<{ id: string }>();
