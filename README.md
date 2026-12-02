@@ -2,6 +2,8 @@
 
 Front-end da loja de produtos impressos em 3D, com pagamento via Pix pelo gateway Junto Se Faz.
 
+> Deploy: [juntosefaz-web.vercel.app](https://juntosefaz-web.vercel.app)
+
 > **A documentação completa do desafio** (objetivo, gateway, explicação da integração, funcionalidades, variáveis do back e uso de IA) **está no README da API:** [juntosefaz-api](https://github.com/iago-barbosa/juntosefaz-api)
 
 ## Tecnologias
